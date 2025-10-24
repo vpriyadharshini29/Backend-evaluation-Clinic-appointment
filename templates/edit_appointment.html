@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass rounded-2xl p-6 w-full md:w-1/2 fade">
+  <h2 class="text-2xl font-semibold mb-4 text-blue-300">Edit Appointment</h2>
+
+  {% set parts = appointment['appointment_time'].split(' ') %}
+  {% set date = parts[0] %}
+  {% set time = parts[1] if parts|length > 1 else '09:00' %}
+
+  <form method="POST" class="space-y-4">
+    <!-- Doctor selection -->
+    <label>Doctor:</label>
+    <select name="doctor" required class="w-full text-black p-2 rounded border border-gray-400">
+      {% for d in doctors %}
+        <option value="{{ d['id'] }}" {% if d['id'] == appointment['doctor_id'] %}selected{% endif %}>
+          {{ d['name'] }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <input type="text" name="patient_name" value="{{ appointment['patient_name'] }}" required
+           class="w-full p-3 rounded text-black border border-gray-400">
+    <input type="email" name="email" value="{{ appointment['email'] }}" required
+           class="w-full p-3 rounded text-black border border-gray-400">
+
+    <div class="flex gap-2">
+      <input type="date" name="date" value="{{ date }}" required class="w-1/2 p-3 text-black rounded border border-gray-400">
+      <input type="time" name="time" value="{{ time }}" required class="w-1/2 p-3 text-black rounded border border-gray-400">
+    </div>
+
+    <label class="flex items-center gap-2">
+      <input type="checkbox" name="reminder" {% if appointment['reminder'] == 1 %}checked{% endif %}>
+      Send Reminder
+    </label>
+
+    <button class="bg-blue-600 text-white px-4 py-2 rounded">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

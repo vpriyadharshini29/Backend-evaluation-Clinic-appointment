@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-lg mx-auto glass rounded-3xl p-10 shadow-2xl mt-12 fade-in">
+  <h2 class="text-4xl font-bold mb-8 text-center text-blue-300">Book Your Appointment</h2>
+
+  <form action="/book" method="POST" class="space-y-6">
+    <input type="text" name="patient_name" placeholder="Your Name" required
+           class="w-full p-4 rounded-2xl bg-white/10 text-white placeholder-gray-300 border border-white/20 focus:ring-2 focus:ring-blue-400 outline-none transition duration-300 hover:bg-white/20">
+
+    <input type="email" name="email" placeholder="Your Email" required
+           class="w-full p-4 rounded-2xl bg-white/10 text-white placeholder-gray-300 border border-white/20 focus:ring-2 focus:ring-blue-400 outline-none transition duration-300 hover:bg-white/20">
+
+    <select name="doctor" required class="w-full p-4 rounded-2xl bg-white/10  border border-white/20 focus:ring-2 focus:ring-blue-400 transition duration-300 hover:bg-white/20">
+      <option class="text-black">Choose Doctor</option>
+      {% for d in doctors %}
+      
+        <option value="{{ d[0] }}" class="text-black">{{ d[1] }} - {{ d[2] }}</option>
+      {% endfor %}
+    </select>
+
+    <div class="flex gap-4">
+      <input type="date" name="date" required class="w-1/2 p-4 rounded-2xl bg-white/10 text-white border border-white/20">
+      <input type="time" name="time" required class="w-1/2 p-4 rounded-2xl bg-white/10 text-white border border-white/20">
+    </div>
+
+    <label class="flex items-center gap-2 text-sm text-blue-200">
+      <input type="checkbox" name="reminder" class="accent-blue-500"> Send me a reminder 
+    </label>
+
+    <button class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 text-white p-4 rounded-2xl font-semibold transition-transform transform hover:scale-105 shadow-lg hover:shadow-xl">
+      ✅ Confirm Booking
+    </button>
+  </form>
+</div>
+{% endblock %}
